@@ -43,7 +43,15 @@ html[data-theme="dark"] .hmCell.l5{background:#a3c0ff;color:#0b0f16}
 html[data-theme="dark"] .hmLegend i{filter:saturate(.9) brightness(.95)}
 html[data-theme="dark"] .switch::after{background:var(--paper2)}
 html[data-theme="dark"] body.export-mode{background:var(--ground)}
-html[data-theme="dark"] .exPvPanel{background:#fff;color:#232a36}
+/* 导出预览是一张「浅色打印稿」：深色环境下把变量局部换回浅色，所见即所印 */
+html[data-theme="dark"] .exPvPanel{
+  background:#ffffff; color:#232a36;
+  --ground:#ffffff; --paper:#ffffff; --paper2:#f6f7f8;
+  --ink:#0a0f1a; --text:#232a36; --muted:#687182; --faint:#9aa3b2;
+  --line:#dcdfe4; --line2:#c6cbd4; --hair:#e9ebee;
+  --blue:#2555f0; --blue2:#1a3fc0; --blueSoft:#e8eefc; --blueMid:#8fa8f5;
+  --red:#d64550; --redSoft:#fdeef0;
+}
 /* v7 · 七天预览 */
 .futGrid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
 .futCell{border:1px solid var(--line2);background:var(--paper);padding:10px 6px;text-align:center}
