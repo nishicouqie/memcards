@@ -1,0 +1,15 @@
+{
+  "name": "记忆卡片 · 艾宾浩斯复习",
+  "short_name": "记忆卡片",
+  "description": "单文件离线记忆卡片：Markdown + LaTeX + 化学式、五级间隔复习、撤销与回收站、MD / Word / PDF 导出",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#2555f0",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

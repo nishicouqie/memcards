@@ -6,7 +6,9 @@
 
 ## 在线使用
 
-**→ [https://nishicouqie.github.io/memcards/v6.html](https://nishicouqie.github.io/memcards/v6.html)**
+**→ [https://nishicouqie.github.io/memcards/](https://nishicouqie.github.io/memcards/)**
+
+（根路径与 [v7.html](https://nishicouqie.github.io/memcards/v7.html) 是同一份内容，`index.html` 已同步为最新版。）
 
 推荐收藏此链接。也可以把 HTML 文件下载到本地，双击直接打开使用（完全离线）。
 
@@ -16,14 +18,14 @@
 
 ### 📖 复习
 - 按**文件夹**复习（如生物、化学），或全部一起复习
-- 三种出卡顺序：**按添加顺序 / 随机 / 按进度**（优先先学过的、新加入的）
+- 四种出卡顺序：**按添加顺序 / 随机 / 按进度 / 易错优先**（选过的顺序会记住）
 - 点击卡片或按 `空格` 翻面，正面问题、反面答案与解析
 - 翻面后三档自评，一键安排下次复习时间：
 
 | 按钮 | 默认键 | 含义 | 效果 |
 |---|---|---|---|
 | 遗忘 | `Z` | 完全想不起来 | 降一级，**明天再见** |
-| 模糊 | `X` | 想起来了但不稳 | 级别不变，按当前间隔 |
+| 模糊 | `X` | 想起来了但不稳 | 级别不变，间隔退一档（L4 给 7 天） |
 | 记得 | `C` | 轻松回忆 | 升一级，进入下一间隔 |
 
 - 全键盘流：`空格` 翻面 → `Z / X / C` 评分 → 自动下一张；`S` 跳过（翻面把当前卡塞回队尾）
@@ -79,6 +81,8 @@
 - 勾选与格式偏好**单独记忆**（`memcards.v1.export`），下次进入原样恢复；`Esc` 返回进入前的页签
 
 ### ⚙️ 设置
+- **外观主题**：浅色 / 深色 / 跟随系统
+- **当日反复练**：错词当天随机回炉开关
 - **键盘键位**：翻面 / 遗忘 / 模糊 / 记得 / 跳过五项均可点击键帽后按新键重映射，冲突键会被拒绝并提示；一键恢复默认
 - **热力图数字**、**粒子与入场动效**开关（动效关闭后更安静省电）
 - 存储占用读数（KB / 卡片数 / 事件数）
@@ -118,20 +122,36 @@
 
 | 版本 | 链接 | 说明 |
 |---|---|---|
-| v6（当前） | [v6.html](https://nishicouqie.github.io/memcards/v6.html) | 学术科技风全重设计（点阵字标/硬边框/纯白纯色底、无晕染）；蓝色复习热力图+数字开关；错题统计页；全键盘复习与键位重映射；导入优先的添加页；**导出工作台**（多选/按天批量错题 → MD / Word / PDF 同源高密度「卡片清单」） |
+| **v7（当前）** | [v7.html](https://nishicouqie.github.io/memcards/v7.html) · [根路径](https://nishicouqie.github.io/memcards/) | 夜间主题三选一；**当日反复练**（错词当天随机回炉）；**撤销上一张**；复习会话落盘；进度双口径；后续七天预览；错题加练（只练今天 / 明天再考）；**回收站**；备份提醒；PWA 离线；模糊间隔修正、导入去重、hist 上限 |
+| v6 | [v6.html](https://nishicouqie.github.io/memcards/v6.html) | 学术科技风全重设计（点阵字标/硬边框/纯白纯色底、无晕染）；蓝色复习热力图+数字开关；错题统计页；全键盘复习与键位重映射；导入优先的添加页；**导出工作台**（多选/按天批量错题 → MD / Word / PDF 同源高密度「卡片清单」） |
 | v5 | [v5.html](https://nishicouqie.github.io/memcards/v5.html) | 现代白蓝风 UI 全重设计；评分粒子动画；修复侧栏计数不刷新 |
 | v4 | [v4.html](https://nishicouqie.github.io/memcards/v4.html) | 拼贴 zine 视觉重置（镜像标题/条码/硬阴影） |
 | v3 | [v3.html](https://nishicouqie.github.io/memcards/v3.html) | 查看/卡库合并、编辑模式、拖拽分组、md+latex 预览 |
 | v2 | [v2.html](https://nishicouqie.github.io/memcards/v2.html) | 新增查看页、加宽布局 |
-| v1 | [index.html](https://nishicouqie.github.io/memcards/) | 初版：复习/添加/卡库/数据 |
+| v1 | [index.html@v1](https://github.com/nishicouqie/memcards/blob/f9a244c/index.html) | 初版：复习/添加/卡库/数据（历史存档；现在根路径已经是 v7） |
 
-各版本同源共享同一份 localStorage 数据（key `memcards.v1`）。v6 在原有结构上追加了评分事件流与设置字段，**旧版本打开 v6 写过的数据不会丢卡**；v6 也能直接读取 v1–v5 的老数据并自动补齐新字段。
+各版本同源共享同一份 localStorage 数据（key `memcards.v1`）。v7 在 v6 结构上只追加字段（`trash` / `ver` / `settings.theme` / `recheck` / `queueMode` / `revRange` / `lastBackup`），**旧版本打开 v7 写过的数据不会丢卡**；v7 也能直接读取 v1–v6 的老数据并自动补齐。
+
+## v7 新增（2026-12-08）
+
+- **夜间主题**：设置页三选一「浅色 / 深色 / 跟随系统」，深色只换 CSS token，浅色与 v6 完全一致；导出稿、打印稿始终浅色
+- **当日反复练**：模糊 / 遗忘的卡当天随机插回队列，落点每次不同、至少隔开 2 张，评「记得」才放过（关掉即恢复「明天再来」）
+- **撤销上一张**：`Backspace` 或「↩ 上一张」回退最近 60 步评分（卡片进度、当日计数、错题事件一起回滚），完成页也能撤
+- **复习会话落盘**：刷新 / 关标签页后接着背，队列顺序、进度条、本次计数都不丢
+- **进度双口径**：`今日原定 6 张 · 已完成 6 张 · 已回炉 1 次 · 待回炉 1 张`
+- **后续七天预览**：每天新到期张数，配「今天清完 / 不清完」两种明天工作量
+- **错题加练**：错题页「只练今天错题」直接开专题队列；每天 / 单日「明天再考」
+- **回收站**：删除先进回收站，可恢复（保留进度）或彻底删除；回收站里的卡不计入统计
+- **备份提醒**：记录上次导出时间，超过 14 天在数据页提示
+- **PWA**：`manifest.json` + `sw.js` 缓存壳，可离线打开、可添加到主屏幕
+- **修正**：模糊改为「间隔退一档」（L4 不再一次压 15 天）；导入同正面自动去重；`hist` 上限 5000 条防止 JSON 无限膨胀；`prefers-reduced-motion` 自动关动效；页面渲染异常不再白屏；toast 加 `aria-live`
 
 ## 技术说明
 
 - 单 HTML 文件（约 1.2 MB），零构建、零依赖安装
 - 内嵌依赖：[marked](https://github.com/markedjs/marked)（Markdown）、[KaTeX](https://github.com/KaTeX/KaTeX) + [mhchem](https://github.com/mhchem/mhchemExtension)（公式与化学式），全部 base64 内联，字体随文件携带
-- 复习调度：五级间隔 `1/2/4/7/15` 天，遗忘降级 + 1 天后重学，`模糊` 保持本级间隔
+- 复习调度：五级间隔 `1/2/4/7/15` 天，遗忘降级 + 1 天后重学，`模糊` 间隔退一档
+- PWA：`sw.js` 负责缓存壳（stale-while-revalidate）。**更新 `v7.html` / `index.html` 后记得把 `sw.js` 里的 `CACHE` 版本号 +1**，否则老用户会被缓存命中，刷新一次才看到新版
 - 兼容现代浏览器（Chrome / Edge / Firefox / Safari），手机竖屏可用
 
 ---
