@@ -217,7 +217,7 @@ img{max-width:100%}
 
 /* ---------- 6. 应用外壳 ---------- */
 .app{
-  max-width:1160px;margin:0 auto;padding:0 18px 120px;
+  width:min(1720px, 96vw);margin:0 auto;padding:0 24px 120px;
 }
 .appbar{
   position:sticky;top:0;z-index:60;
@@ -448,8 +448,74 @@ html[data-theme="dark"] .switch{background:var(--surface-2)}
 .errPanel b{display:block;margin-bottom:6px;font-size:var(--fs-l)}
 
 /* ---------- 8. 复习页 ---------- */
-.revLayout{display:grid;grid-template-columns:248px 1fr;gap:18px;align-items:start}
+.revLayout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:20px;align-items:start}
+.revSide,.revMain,.revRail{min-width:0}
+@media(min-width:1240px){
+  .revLayout{
+    grid-template-columns:250px minmax(0,1fr) 300px;
+    grid-template-rows:minmax(0,1fr);
+    height:max(560px, calc(100vh - 236px));
+    align-items:stretch;
+  }
+  .revSide,.revRail{align-self:stretch;max-height:100%;overflow:auto;scrollbar-width:none}
+  .revSide::-webkit-scrollbar,.revRail::-webkit-scrollbar{display:none}
+  .revMain{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+  .cardStage{display:flex;min-height:0;flex:1}
+  .card3d{display:flex;min-height:0;flex:1}
+  .flip{flex:1;min-height:0}
+  .revFeed{margin-top:auto;flex:none}
+}
+.revFeed{
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+  margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);
+}
+.revFeed .rfLabel{
+  font-size:10.5px;font-weight:700;color:var(--fg-3);letter-spacing:.1em;
+  text-transform:uppercase;margin-right:4px;
+}
 @media(max-width:900px){ .revLayout{grid-template-columns:1fr} }
+
+/* 宽屏右栏：今日读数 / 未来七天 / 今日动态 / 快捷键 */
+.revRail{display:none}
+@media(min-width:1240px){
+  .revRail{
+    display:flex;flex-direction:column;gap:12px;
+    position:sticky;top:118px;max-height:calc(100vh - 140px);overflow:auto;
+    scrollbar-width:none;
+  }
+  .revRail::-webkit-scrollbar{display:none}
+}
+.railCard{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);
+  padding:13px 15px;box-shadow:var(--shadow-1);
+}
+.railTitle{
+  font-size:10.5px;font-weight:700;color:var(--fg-3);
+  letter-spacing:.1em;text-transform:uppercase;margin-bottom:9px;
+}
+.railNums{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}
+.railNums b{display:block;font-size:var(--fs-xl);font-weight:700;line-height:1.25;font-variant-numeric:tabular-nums}
+.railNums span{font-size:10px;color:var(--fg-3)}
+.railNums .g b{color:var(--ok)}
+.railNums .z b{color:var(--warn)}
+.railNums .f b{color:var(--danger)}
+.fxRow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid var(--line);font-size:var(--fs-s)}
+.fxRow:last-child{border-bottom:none}
+.fxRow span{color:var(--fg-3)}
+.fxRow b{font-weight:700;color:var(--fg);font-variant-numeric:tabular-nums}
+.fxRow.tom b{color:var(--brand)}
+.feedWrap{display:flex;flex-wrap:wrap;gap:5px}
+.feedChip{
+  font-size:11px;padding:2px 8px;border-radius:var(--r-pill);
+  background:var(--surface-2);border:1px solid var(--line);color:var(--fg-2);
+  max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.feedChip.good{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 32%,transparent)}
+.feedChip.fuzzy{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 32%,transparent)}
+.feedChip.forget{color:var(--danger);border-color:color-mix(in srgb,var(--danger) 32%,transparent)}
+.keyList{display:flex;flex-direction:column;gap:5px;font-size:11px;color:var(--fg-3)}
+.keyList b{font-family:var(--font-mono);font-size:10px;color:var(--fg-2);
+  background:var(--surface-3);border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-right:5px}
 
 .revSide{display:flex;flex-direction:column;gap:14px;position:sticky;top:118px}
 .sideDetails summary{
@@ -461,9 +527,9 @@ html[data-theme="dark"] .switch{background:var(--surface-2)}
 .sideDetails[open] summary::after{content:'▴'}
 .sideDetails[open] summary{margin-bottom:10px}
 @media(max-width:900px){
-  .revSide{position:static;display:block}
-  .revSide .panel{margin-bottom:10px}
-  #sideFolders{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+  .revSide{position:static;display:block;min-width:0}
+  .revSide .panel{margin-bottom:10px;min-width:0}
+  #sideFolders{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;min-width:0}
   #sideFolders::-webkit-scrollbar{display:none}
   #sideFolders .fRow{
     flex:none;white-space:nowrap;padding:6px 12px;border-radius:var(--r-pill);
@@ -537,13 +603,13 @@ html[data-theme="dark"] .switch{background:var(--surface-2)}
 .face .bar-bot span:last-child{font-family:var(--font-mono);font-size:10px;color:var(--fg-3);letter-spacing:.02em}
 .face .body{flex:1;overflow:auto;padding:26px 24px;position:relative;display:flex;flex-direction:column;justify-content:center;scrollbar-width:none}
 .face .body::-webkit-scrollbar{display:none}
-.frontText{font-size:clamp(19px,2.4vw,25px);font-weight:650;line-height:1.55;letter-spacing:var(--track)}
+.frontText{font-size:clamp(20px,1.55vw,32px);font-weight:650;line-height:1.55;letter-spacing:var(--track)}
 .q-mark{
   position:absolute;right:18px;bottom:10px;
   font-size:86px;font-weight:800;line-height:1;
   color:var(--fg);opacity:.04;pointer-events:none;user-select:none;
 }
-.face .md{font-size:15px;line-height:1.85;color:var(--fg)}
+.face .md{font-size:clamp(14.5px,.95vw,17.5px);line-height:1.9;color:var(--fg)}
 .face.back .body{justify-content:flex-start}
 
 /* 评分按钮 */
@@ -588,6 +654,7 @@ html[data-theme="dark"] .switch{background:var(--surface-2)}
 }
 
 .revEmptyBox{grid-column:2;min-width:0}
+@media(min-width:1240px){ .revEmptyBox{grid-column:2 / 4} }
 @media(max-width:900px){ .revEmptyBox{grid-column:1} }
 
 /* 溶解 / 光环 */
@@ -640,9 +707,7 @@ body.no-motion .flip{transition:none}
 .md .senseBreak{border-top:1px dashed var(--line-2);margin:.8em 0}
 
 /* ---------- 10. 查看页 ---------- */
-.viewGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-@media(max-width:980px){ .viewGrid{grid-template-columns:repeat(2,1fr)} }
-@media(max-width:600px){ .viewGrid{grid-template-columns:1fr} }
+.viewGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
 .vGroup{margin-bottom:24px}
 .vGroupHead{
   display:flex;align-items:center;gap:10px;margin:0 2px 10px;
@@ -930,6 +995,11 @@ html[data-theme="dark"] .exPvPanel{
 .seg button.on{background:var(--surface);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.12)}
 html[data-theme="dark"] .seg button.on{background:var(--surface-4);color:var(--fg)}
 
+/* 宽屏双栏版面（数据 / 设置） */
+.twoCol{display:grid;gap:0 22px;align-items:start}
+@media(min-width:1180px){ .twoCol{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)} }
+.twoCol > .col{min-width:0}
+
 /* ---------- 16. 弹层（查看/编辑） ---------- */
 .overlay{
   position:fixed;inset:0;z-index:150;display:none;
@@ -938,7 +1008,7 @@ html[data-theme="dark"] .seg button.on{background:var(--surface-4);color:var(--f
 }
 .overlay.on{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
 @media(max-width:700px){ .overlay{padding:12px} }
-.ovTop{display:flex;align-items:center;gap:12px;width:100%;max-width:760px;color:#fff}
+.ovTop{display:flex;align-items:center;gap:12px;width:100%;max-width:1100px;color:#fff}
 .ovTop .info{flex:1;font-size:var(--fs-s);color:rgba(255,255,255,.8);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ovClose{
   width:32px;height:32px;border-radius:50%;flex:none;
@@ -946,8 +1016,8 @@ html[data-theme="dark"] .seg button.on{background:var(--surface-4);color:var(--f
   display:grid;place-items:center;
 }
 .ovClose:hover{background:rgba(255,255,255,.24)}
-.ovCard{width:100%;max-width:760px;perspective:1600px}
-.ovFlip{position:relative;min-height:min(62vh,460px);transform-style:preserve-3d;transition:transform .5s var(--ease);cursor:pointer}
+.ovCard{width:100%;max-width:1100px;perspective:1600px}
+.ovFlip{position:relative;min-height:min(70vh,600px);transform-style:preserve-3d;transition:transform .5s var(--ease);cursor:pointer}
 .ovFlip.flipped{transform:rotateY(180deg)}
 .ovFace{
   position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
@@ -959,11 +1029,12 @@ html[data-theme="dark"] .seg button.on{background:var(--surface-4);color:var(--f
   display:flex;justify-content:space-between;gap:10px;padding:11px 16px;
   font-size:11px;color:var(--fg-3);border-bottom:1px solid var(--line);
 }
-.ovBody{padding:22px 22px 26px;overflow:auto}
+.ovBody{padding:30px 38px;overflow:auto;display:flex;flex-direction:column;justify-content:center}
+@media(min-width:1000px){ .ovBody .md{font-size:clamp(16px,1.05vw,21px);line-height:1.95} }
 .ovHint{font-size:11px;color:rgba(255,255,255,.7);text-align:center}
 /* 编辑形态 */
-#ovEditor{width:100%;max-width:760px;background:var(--surface);border-radius:var(--r-card);
-  box-shadow:var(--shadow-2);padding:20px;max-height:84vh;overflow:auto}
+#ovEditor{width:100%;max-width:1100px;background:var(--surface);border-radius:var(--r-card);
+  box-shadow:var(--shadow-2);padding:22px;max-height:86vh;overflow:auto}
 .edForm .row{margin-bottom:12px}
 
 /* ---------- 17. 杂项 ---------- */
@@ -1113,7 +1184,10 @@ html[data-brand="claude"] .frontText{font-family:var(--font-display)}
           </div>
           <div class="revKeys" id="revKeysHint"></div>
         </div>
+        <div class="revFeed" id="revFeed"></div>
       </div>
+
+      <aside class="revRail" id="revRail"></aside>
 
       <div id="revEmpty" class="revEmptyBox" style="display:none">
         <div class="panel"><div class="done">
@@ -1217,6 +1291,8 @@ html[data-brand="claude"] .frontText{font-family:var(--font-display)}
 
   <!-- ============ 数据 ============ -->
   <section id="v-data" style="display:none">
+   <div class="twoCol">
+    <div class="col">
     <div class="sec"><span class="idx">01</span>学习总览<span class="note" id="dataDate"></span></div>
     <div class="tiles" id="tiles"></div>
 
@@ -1244,6 +1320,8 @@ html[data-brand="claude"] .frontText{font-family:var(--font-display)}
       <div class="futNote" id="futNote"></div>
     </div>
 
+    </div>
+    <div class="col">
     <div class="sec"><span class="idx">04</span>各文件夹进度</div>
     <table class="hair" id="dataFolders"></table>
 
@@ -1264,6 +1342,8 @@ html[data-brand="claude"] .frontText{font-family:var(--font-display)}
       <div id="trashList"></div>
       <div class="hint" id="trashEmpty">回收站是空的。删除卡片后会先放这里，随时可以恢复。</div>
     </div>
+    </div>
+   </div>
   </section>
 
   <!-- ============ 错题 ============ -->
@@ -1358,6 +1438,8 @@ html[data-brand="claude"] .frontText{font-family:var(--font-display)}
 
   <!-- ============ 设置 ============ -->
   <section id="v-settings" style="display:none">
+   <div class="twoCol">
+    <div class="col">
     <div class="sec"><span class="idx">01</span>外观<span class="note">主题色 × 明暗</span></div>
     <div class="panel" style="padding:0">
       <div style="padding:16px 18px;border-bottom:1px solid var(--line)">
@@ -1389,6 +1471,8 @@ html[data-brand="claude"] .frontText{font-family:var(--font-display)}
       </div>
     </div>
 
+    </div>
+    <div class="col">
     <div class="sec"><span class="idx">03</span>排程规则</div>
     <div class="panel">
       <div class="rulebox">
@@ -1406,6 +1490,8 @@ html[data-brand="claude"] .frontText{font-family:var(--font-display)}
     <div class="panel">
       <div class="hint">所有数据只存在本浏览器（localStorage），不上传任何服务器。换设备请先用「数据 → 导出 JSON」。定期备份是好习惯。</div>
     </div>
+    </div>
+   </div>
   </section>
 
   </main>
@@ -2104,6 +2190,48 @@ function restoreSession(){
   return true;
 }
 
+/* v8：宽屏右栏（今日读数 / 后续七天 / 今日动态 / 快捷键） */
+function renderRevRail(){
+  const el = $('revRail');
+  if(!el) return;
+  const t = todayStr();
+  const cnt = { good:0, fuzzy:0, forget:0 };
+  const feed = [];
+  db.hist.forEach(function(h){
+    if(h.d !== t) return;
+    if(cnt[h.k] != null) cnt[h.k]++;
+    feed.push(h);
+  });
+  const rows = futureDays().map(function(d, i){
+    const p = d.d.split('-').map(Number);
+    return '<div class="fxRow'+(i===0?' tom':'')+'"><span>'+(i===0?'明天':('+'+d.i)+'天')+' · '+p[1]+'/'+p[2]+'</span><b>'+d.n+'</b></div>';
+  }).join('');
+  const K = db.settings.keys;
+  el.innerHTML =
+    '<div class="railCard"><div class="railTitle">今日</div><div class="railNums">'+
+      '<div class="g"><b>'+(cnt.good||0)+'</b><span>清楚</span></div>'+
+      '<div class="z"><b>'+(cnt.fuzzy||0)+'</b><span>模糊</span></div>'+
+      '<div class="f"><b>'+(cnt.forget||0)+'</b><span>遗忘</span></div>'+
+    '</div></div>'+
+    '<div class="railCard"><div class="railTitle">后续七天</div>'+rows+'</div>'+
+    '<div class="railCard"><div class="railTitle">快捷键</div><div class="keyList">'+
+      '<div><b>'+keyLabel(K.flip)+'</b>翻面看答案</div>'+
+      '<div><b>'+keyLabel(K.forget)+'</b>遗忘 · <b>'+keyLabel(K.fuzzy)+'</b>模糊 · <b>'+keyLabel(K.good)+'</b>记得</div>'+
+      '<div><b>'+keyLabel(K.skip)+'</b>跳过 · <b>⌫</b>撤销上一张</div>'+
+    '</div></div>';
+  /* 卡片下方的今日动态（填满纵向留白） */
+  const fEl = $('revFeed');
+  if(fEl){
+    const chips = db.hist.filter(function(h){ return h.d === t; }).slice(-40).reverse().map(function(h){
+      const c = db.cards.find(function(x){ return x.id === h.id; });
+      if(!c) return '';
+      const ic = h.k === 'good' ? '✓' : h.k === 'fuzzy' ? '~' : '✕';
+      return '<span class="feedChip '+h.k+'">'+ic+' '+escHtml(chipLabel(c).slice(0,18))+'</span>';
+    }).join('');
+    fEl.innerHTML = '<span class="rfLabel">今日动态</span>'+(chips || '<span class="hint">翻张卡试试</span>');
+  }
+}
+
 function renderReviewSetup(){
   if($('selOrder')) $('selOrder').value = db.settings.queueMode || 'progress';
   if($('chkRandom')) $('chkRandom').checked = !!db.settings.queueRandom;
@@ -2116,6 +2244,7 @@ function renderReviewSetup(){
   }
   if(!restoreSession()) buildQueue(true);
   renderSideFolders();
+  renderRevRail();
 }
 function renderSideFolders(){
   let html = '<div class="fRow'+(revRange==='all'?' active':'')+'" data-f="all">'+
@@ -2253,6 +2382,7 @@ function showCard(){
   $('faceFront').querySelector('.body').scrollTop = 0;
   $('faceBack').querySelector('.body').scrollTop = 0;
   requestAnimationFrame(fitCard);
+  renderRevRail();
 }
 function doFlip(){
   if(flipped || qIdx >= queue.length) return;
@@ -2266,6 +2396,8 @@ function doFlip(){
 function fitCard(){
   const flipEl = $('flip');
   if(!flipEl) return;
+  /* 宽屏由 flex 撑满整列，不再用 JS 固定高度 */
+  if(window.innerWidth >= 1240){ flipEl.style.height = ''; return; }
   const measure = function(face){
     if(!face) return 0;
     const b = face.querySelector('.body');
@@ -2278,11 +2410,19 @@ function fitCard(){
     const innerH = inner ? inner.offsetHeight : 0;
     return (t ? t.offsetHeight : 0) + pad + innerH + (o ? o.offsetHeight : 0) + 2;
   };
-  const need = Math.max(measure($('faceFront')), measure($('faceBack')), 180);
-  const maxH = Math.max(300, Math.round(window.innerHeight * 0.66));
+  const floor = window.innerWidth >= 1240 ? Math.round(Math.min(window.innerHeight * 0.46, 430)) : 190;
+  const need = Math.max(measure($('faceFront')), measure($('faceBack')), floor);
+  const maxH = Math.max(320, Math.round(window.innerHeight * 0.7));
   flipEl.style.height = Math.min(need, maxH) + 'px';
 }
-window.addEventListener('resize', function(){ if(curView === 'review') fitCard(); });
+let rezT = null;
+window.addEventListener('resize', function(){
+  clearTimeout(rezT);
+  rezT = setTimeout(function(){
+    if(curView === 'review') fitCard();
+    if(curView === 'data') renderHeatmap();
+  }, 160);
+});
 $('flip').addEventListener('click', doFlip);
 document.querySelectorAll('.ans').forEach(function(b){
   b.addEventListener('click', function(){ answer(b.dataset.a); });
@@ -2669,8 +2809,9 @@ function renderBackupHint(){
 /* ---------- 热力图（近 20 周，周一为首行） ---------- */
 function renderHeatmap(){
   const today = todayStr();
-  /* v8：按可用宽度决定显示多少周，铺满面板而不是留一大片空白 */
-  const boxW = Math.min(1160, window.innerWidth || 1160) - 120;
+  /* v8：按面板实际宽度决定显示多少周（宽屏双栏时也能铺满，不出现横向滚动） */
+  const hmBox = document.querySelector('.hmBox');
+  const boxW = (hmBox && hmBox.clientWidth ? hmBox.clientWidth : (window.innerWidth || 1160)) - 64;
   const WEEKS = Math.max(12, Math.min(53, Math.floor(boxW / 21)));
   let start = addDays(today, -(WEEKS*7-1));
   const dow = (new Date(start.split('-')[0], start.split('-')[1]-1, start.split('-')[2]).getDay()+6)%7;

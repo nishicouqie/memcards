@@ -1,7 +1,7 @@
 /* 记忆卡片 · Service Worker（v7）
    只缓存「应用壳」，数据始终在 localStorage，不经过网络。
    策略：缓存优先 + 后台刷新（stale-while-revalidate），离线也能打开。 */
-var CACHE = "memcards-v8";
+var CACHE = "memcards-v8.1";
 var SHELL = ["./", "./index.html", "./v8.html", "./v7.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", function (e) {
