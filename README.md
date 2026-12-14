@@ -8,23 +8,23 @@
 
 **→ [https://nishicouqie.github.io/memcards/](https://nishicouqie.github.io/memcards/)**
 
-（根路径与 [v8.html](https://nishicouqie.github.io/memcards/v8.html) 是同一份内容，`index.html` 已同步为最新版。）
+（根路径与 [v82.html](https://nishicouqie.github.io/memcards/v82.html) 是同一份内容，`index.html` 已同步为最新版。）
 
 推荐收藏此链接。也可以把 HTML 文件下载到本地，双击直接打开使用（完全离线）。
 
-## v8 新增（2026-12-08）：7 套品牌主题 × 全新界面
+## 主题色（v8 起，v8.2 调整）
 
-设置页可切换 **7 套主题色**，每套都有各自的亮色与暗色：**黑白灰 / 微信 / 支付宝 / Claude / Ferrari / OpenAI / Stripe**。
+设置页可切换主题色，每套都有各自的亮色与暗色：**OpenAI / 微信 / 支付宝 / Claude / Ferrari / Stripe / 海报**。
 
 | 主题 | 主色 | 亮色底 | 特征 |
 |---|---|---|---|
-| 黑白灰 | `#181818` | 中性白灰 | 默认；主按钮黑底白字（暗色下反相为白底黑字） |
+| OpenAI | `#0D0D0D` | `#F7F7F8` | 黑白极简、大圆角胶囊按钮（默认；v8.2 起兼并原「黑白灰」） |
 | 微信 | `#07C160` | `#EDEDED` 灰底白卡 | 绿色只留给主按钮与选中态 |
 | 支付宝 | `#1677FF` | `#F5F5F5` | 蓝主色 + `#FF3141` 警示红 |
 | Claude | `#CC785C` | `#FAF9F5` 暖纸 | 衬线标题、陶土色点缀 |
 | Ferrari | `#DA291C` | 白 / 黑 | 圆角归零、大字全大写、`#FF3B2F` 红 |
-| OpenAI | `#0D0D0D` | `#F7F7F8` | 黑白极简、大圆角胶囊按钮 |
 | Stripe | `#635BFF` | `#F6F9FC` | 冷白底 + 深海军蓝字 + 紫强调 |
+| 海报 | `#0e1113`（墨黑） | `#c3d0d4` 灰蓝纸 | v8.2 新增：细网格/斜线/扫描线纸面、黑色 1.5px 直角框、机械大写排版；暗色=同一张纸的深印版 |
 
 界面整体重做，不只是换色：
 
@@ -146,7 +146,9 @@
 
 | 版本 | 链接 | 说明 |
 |---|---|---|
-| **v8（当前）** | [v8.html](https://nishicouqie.github.io/memcards/v8.html) · [根路径](https://nishicouqie.github.io/memcards/) | **7 套品牌主题 × 亮/暗**（黑白灰/微信/支付宝/Claude/Ferrari/OpenAI/Stripe）；界面全重做（紧凑顶栏 + 胶囊/底部导航、复习页重排、卡片高自适应、热力图自适应、设置页主题九宫格）；深色纯中性底 |
+| **v8.2（当前）** | [v82.html](https://nishicouqie.github.io/memcards/v82.html) · [根路径](https://nishicouqie.github.io/memcards/) | **导入成功弹窗**（张数/跳过重复/一键去复习）；删除「黑白灰」主题（与 OpenAI 重复，老数据自动迁移）；新增**海报主题**（灰蓝纸底 + 细网格/斜线/扫描线 + 黑色直角机械排版，亮/暗两态） |
+| v8.1 | [v8.html](https://nishicouqie.github.io/memcards/v8.html) | 宽屏铺满（外壳 96vw/1720、复习页三栏、数据与设置双栏）；查看弹层放大 1100px；手机端 min-width 修复 |
+| v8 | [v8.html](https://nishicouqie.github.io/memcards/v8.html) | **7 套品牌主题 × 亮/暗**；界面全重做（紧凑顶栏 + 胶囊/底部导航、复习页重排、卡片高自适应、热力图自适应、设置页主题九宫格）；深色纯中性底 |
 | v7 | [v7.html](https://nishicouqie.github.io/memcards/v7.html) | 夜间主题三选一；**当日反复练**（错词当天随机回炉）；**撤销上一张**；复习会话落盘；进度双口径；后续七天预览；错题加练（只练今天 / 明天再考）；**回收站**；备份提醒；PWA 离线；模糊间隔修正、导入去重、hist 上限 |
 | v6 | [v6.html](https://nishicouqie.github.io/memcards/v6.html) | 学术科技风全重设计（点阵字标/硬边框/纯白纯色底、无晕染）；蓝色复习热力图+数字开关；错题统计页；全键盘复习与键位重映射；导入优先的添加页；**导出工作台**（多选/按天批量错题 → MD / Word / PDF 同源高密度「卡片清单」） |
 | v5 | [v5.html](https://nishicouqie.github.io/memcards/v5.html) | 现代白蓝风 UI 全重设计；评分粒子动画；修复侧栏计数不刷新 |

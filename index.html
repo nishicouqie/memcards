@@ -85,18 +85,18 @@ html[data-theme="dark"]{
   --shadow-2:0 12px 44px -22px rgba(0,0,0,.9);
 }
 
-/* ---------- 4. 品牌：默认（黑白灰） ---------- */
-html, html[data-brand="neutral"]{
-  --brand:#181818;
+/* ---------- 4. 品牌：默认（OpenAI 黑白极简） ---------- */
+html, html[data-brand="openai"]{
+  --brand:#0D0D0D;
   --brand-ink:#FFFFFF;
-  --brand-soft:#EFEFEF;
-  --brand-line:#DCDCDC;
+  --brand-soft:#F0F0F0;
+  --brand-line:#DDDDDD;
+  --r-card:16px; --r-btn:999px; --r-input:12px;
 }
-html[data-theme="dark"][data-brand="neutral"]{
-  --brand:#F2F2F2;
-  --brand-ink:#0A0A0A;
-  --brand-soft:#242424;
-  --brand-line:#383838;
+html[data-theme="light"][data-brand="openai"], html[data-theme="light"]{ --bg:#F7F7F8; }
+html[data-theme="dark"][data-brand="openai"]{
+  --brand:#FFFFFF; --brand-ink:#0A0A0A;
+  --brand-soft:#242424; --brand-line:#3A3A3A;
 }
 
 /* 微信：灰底白卡，绿只留给主按钮 */
@@ -175,6 +175,105 @@ html[data-theme="dark"][data-brand="openai"]{
   --brand:#FFFFFF; --brand-ink:#0A0A0A;
   --brand-soft:#242424; --brand-line:#3A3A3A;
 }
+
+/* ---------- 4b. 海报（EVOLUTION WITHOUT BIOLOGY）：灰蓝纸 + 黑色机械字 + 网格/扫描线 ---------- */
+html[data-brand="poster"]{
+  --bg:#c3d0d4;            /* 淡灰蓝纸 */
+  --surface:#c9d6da;       /* 卡面比纸亮一档 */
+  --surface-2:#bfd0d5;
+  --surface-3:#b4c6cc;
+  --surface-4:#a8bcc3;
+  --line:#2a3336;          /* 结构线都是黑 */
+  --line-2:#3c4649;
+  --fg:#111417;            /* 近黑 */
+  --fg-2:#2c373b;
+  --fg-3:#51626a;
+  --fg-inv:#c3d0d4;
+  --brand:#0e1113;         /* 强调 = 墨黑 */
+  --brand-ink:#d7e2e5;
+  --brand-soft:rgba(14,17,19,.08);
+  --brand-line:rgba(14,17,19,.55);
+  --danger:#8a2f22;
+  --r-card:0; --r-btn:0; --r-input:0;
+  --track:.1em;
+  --font-display:"Segoe UI", Inter, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font:"Segoe UI", Inter, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+html[data-theme="dark"][data-brand="poster"]{
+  /* 海报的「暗色」= 更深的同一张纸（复印风），仍是灰蓝家族 */
+  --bg:#74848a; --surface:#7d8e94; --surface-2:#76878d; --surface-3:#6b7d83; --surface-4:#617379;
+  --line:#232c30; --line-2:#333d42;
+  --fg:#0c0f11; --fg-2:#1e2a30; --fg-3:#33424a;
+  --brand:#0a0d0f; --brand-ink:#c6d4d9;
+  --brand-soft:rgba(10,13,15,.14); --brand-line:rgba(10,13,15,.65);
+}
+/* 纸面质感：细网格 + 扫描线 + 斜向细线（贴在 html 背景上，不随滚动） */
+html[data-brand="poster"] body{
+  background:
+    repeating-linear-gradient(0deg, rgba(17,20,23,.055) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(17,20,23,.045) 0 1px, transparent 1px 3px),
+    linear-gradient(115deg, transparent 0 38%, rgba(17,20,23,.16) 38.5% 39%, transparent 39.5% 62%, rgba(17,20,23,.12) 62.5% 63%, transparent 63.5% 100%),
+    linear-gradient(115deg, transparent 0 30%, rgba(17,20,23,.07) 30.3% 30.6%, transparent 30.9% 78%, rgba(17,20,23,.07) 78.3% 78.6%, transparent 78.9% 100%),
+    var(--bg);
+}
+/* 海报专属排版：标题机械大写、卡片黑细框直角、标签等宽 */
+html[data-brand="poster"] .brandText b,
+html[data-brand="poster"] .done .big,
+html[data-brand="poster"] .exTitle .t{font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+html[data-brand="poster"] .panel,
+html[data-brand="poster"] .setBox,
+html[data-brand="poster"] .exPanel,
+html[data-brand="poster"] .hmBox,
+html[data-brand="poster"] .railCard,
+html[data-brand="poster"] .rulebox,
+html[data-brand="poster"] .face,
+html[data-brand="poster"] .ovFace,
+html[data-brand="poster"] .tile,
+html[data-brand="poster"] .vcard{
+  border:1.5px solid #101416; border-radius:0; box-shadow:none;
+  background:rgba(215,226,229,.55);   /* 卡面比纸略亮，像贴上去的纸片 */
+}
+html[data-theme="dark"][data-brand="poster"] .panel,
+html[data-theme="dark"][data-brand="poster"] .setBox,
+html[data-theme="dark"][data-brand="poster"] .exPanel,
+html[data-theme="dark"][data-brand="poster"] .hmBox,
+html[data-theme="dark"][data-brand="poster"] .railCard,
+html[data-theme="dark"][data-brand="poster"] .rulebox,
+html[data-theme="dark"][data-brand="poster"] .face,
+html[data-theme="dark"][data-brand="poster"] .ovFace,
+html[data-theme="dark"][data-brand="poster"] .tile,
+html[data-theme="dark"][data-brand="poster"] .vcard{
+  background:rgba(198,212,217,.28);
+}
+html[data-brand="poster"] .tabbar{border:1.5px solid #101416;border-radius:0}
+html[data-brand="poster"] .tab.active{background:#101416;color:#c3d0d4}
+html[data-brand="poster"] .btn.primary{background:#101416;color:#c3d0d4;border-color:#101416;border-radius:0}
+html[data-brand="poster"] .btn{border-radius:0;border-color:#101416;text-transform:uppercase;letter-spacing:.12em;font-size:11px}
+html[data-brand="poster"] .tab{border-radius:0;text-transform:uppercase;letter-spacing:.1em;font-size:11.5px}
+html[data-brand="poster"] .sec .idx{border-radius:0;border-color:#101416;color:#101416;background:transparent;font-weight:800}
+html[data-brand="poster"] .chip.acc,
+html[data-brand="poster"] .tag.b{border-radius:0;border-color:#101416;background:transparent;color:#101416;font-weight:800}
+html[data-brand="poster"] .chip,
+html[data-brand="poster"] .statPill{border-radius:0;background:transparent;border-color:rgba(16,20,22,.5)}
+html[data-brand="poster"] .hmCell{border-radius:0}
+html[data-brand="poster"] .hmCell.l5{background:#101416}
+html[data-brand="poster"] .progress{border-radius:0;border:1px solid #101416;background:transparent}
+html[data-brand="poster"] .progress i{background:#101416}
+html[data-brand="poster"] .fRow.active{background:rgba(16,20,22,.1);color:#101416;border-color:#101416}
+html[data-brand="poster"] .ans{border-radius:0;border-color:rgba(16,20,22,.55)}
+html[data-brand="poster"] .ans.good:hover:not([disabled]){border-color:#101416;background:rgba(16,20,22,.08)}
+html[data-brand="poster"] .switch{border-radius:0;border-color:#101416;background:transparent}
+html[data-brand="poster"] input:checked + .switch{background:#101416}
+html[data-brand="poster"] input,html[data-brand="poster"] select,html[data-brand="poster"] textarea{border-radius:0;border-color:rgba(16,20,22,.55)}
+html[data-brand="poster"] .toast{border-radius:0;background:#101416;color:#c3d0d4}
+html[data-brand="poster"] ::selection{background:#101416;color:#c3d0d4}
+html[data-brand="poster"] .brandMark{border-radius:0;background:#101416;color:#c3d0d4;font-weight:800}
+/* 扫描线噪点覆盖层 */
+body::after{
+  content:'';position:fixed;inset:0;z-index:5;pointer-events:none;display:none;
+  background:repeating-linear-gradient(0deg, rgba(255,255,255,.02) 0 2px, rgba(0,0,0,.025) 2px 4px);
+}
+html[data-brand="poster"] body::after{display:block}
 
 /* Stripe：冷白底 + 深海军蓝字 + 紫强调 */
 html[data-brand="stripe"]{
@@ -1037,6 +1136,21 @@ html[data-theme="dark"] .seg button.on{background:var(--surface-4);color:var(--f
   box-shadow:var(--shadow-2);padding:22px;max-height:86vh;overflow:auto}
 .edForm .row{margin-bottom:12px}
 
+/* 导入成功弹窗 */
+.impModal{
+  background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-card);
+  box-shadow:var(--shadow-2);padding:30px 34px;max-width:460px;width:92%;text-align:center;
+}
+.impIcon{
+  width:52px;height:52px;margin:0 auto 12px;border-radius:50%;
+  background:var(--ok);color:#fff;font-size:24px;font-weight:800;
+  display:grid;place-items:center;
+}
+.impTitle{font-size:var(--fs-xl);font-weight:700;letter-spacing:var(--track)}
+.impSub{font-size:var(--fs-m);color:var(--fg-2);margin-top:8px;line-height:1.8}
+.impSub b{color:var(--fg);font-weight:700}
+.impHint{font-size:var(--fs-s);color:var(--fg-3);margin-top:10px;line-height:1.8}
+
 /* ---------- 17. 杂项 ---------- */
 .foot{
   display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
@@ -1504,11 +1618,11 @@ html[data-brand="claude"] .frontText{font-family:var(--font-display)}
 
 <!-- 全屏弹层：只读翻面 / 编辑 -->
 <div class="overlay" id="ovOverlay">
-  <div class="ovTop">
+  <div class="ovTop" id="ovTop">
     <span class="info" id="ovInfo"></span>
     <button class="ovClose" id="ovCloseBtn" title="关闭 (Esc)">×</button>
   </div>
-  <div class="ovCard">
+  <div class="ovCard" id="ovCard">
     <div class="ovFlip" id="ovFlip">
       <div class="ovFace front">
         <div class="ovBar"><span>正面 · 问题</span><span id="ovStage"></span></div>
@@ -1580,7 +1694,7 @@ let db = load();
 
 function defaultSettings(){
   return { keys: Object.assign({}, DEFAULT_KEYS), heatNumbers:false, motion:true,
-           theme:'auto', brand:'neutral', recheck:false, queueMode:'progress', queueRandom:false,
+           theme:'auto', brand:'openai', recheck:false, queueMode:'progress', queueRandom:false,
            revRange:'all', lastBackup:0 };
 }
 function migrate(d){
@@ -1590,7 +1704,7 @@ function migrate(d){
   if(typeof d.settings.heatNumbers !== 'boolean') d.settings.heatNumbers = false;
   if(typeof d.settings.motion !== 'boolean') d.settings.motion = true;
   if(['light','dark','auto'].indexOf(d.settings.theme) < 0) d.settings.theme = 'auto';
-  if(['neutral','wechat','alipay','claude','ferrari','openai','stripe'].indexOf(d.settings.brand) < 0) d.settings.brand = 'neutral';
+  if(['openai','wechat','alipay','claude','ferrari','stripe','poster'].indexOf(d.settings.brand) < 0) d.settings.brand = 'openai';   /* neutral 已并入 openai */
   if(typeof d.settings.recheck !== 'boolean') d.settings.recheck = false;
   if(['created','random','progress','lapses'].indexOf(d.settings.queueMode) < 0) d.settings.queueMode = 'progress';
   if(typeof d.settings.queueRandom !== 'boolean') d.settings.queueRandom = false;
@@ -1655,20 +1769,22 @@ function weekdayCn(str){
 
 /* ================= 主题（v8）：7 套品牌色 × 浅色/深色/跟随系统 ================= */
 const BRANDS = [
-  { id:'neutral', name:'黑白灰', color:'#181818' },
+  { id:'openai',  name:'OpenAI', color:'#0D0D0D' },
   { id:'wechat',  name:'微信',   color:'#07C160' },
   { id:'alipay',  name:'支付宝', color:'#1677FF' },
   { id:'claude',  name:'Claude', color:'#CC785C' },
   { id:'ferrari', name:'Ferrari',color:'#DA291C' },
-  { id:'openai',  name:'OpenAI', color:'#0D0D0D' },
-  { id:'stripe',  name:'Stripe', color:'#635BFF' }
+  { id:'stripe',  name:'Stripe', color:'#635BFF' },
+  { id:'poster',  name:'海报',   color:'#c3d0d4' }
 ];
 function themePref(){ return db.settings.theme || 'auto'; }
 function brandPref(){
   const b = db.settings.brand;
-  return BRANDS.some(function(x){ return x.id === b; }) ? b : 'neutral';
+  /* 旧数据里的「黑白灰」(neutral) 与 OpenAI 高度相似，v8.2 起合并为 openai */
+  if(b === 'neutral') return 'openai';
+  return BRANDS.some(function(x){ return x.id === b; }) ? b : 'openai';
 }
-function brandName(){ const b = BRANDS.find(function(x){ return x.id === brandPref(); }); return b ? b.name : '黑白灰'; }
+function brandName(){ const b = BRANDS.find(function(x){ return x.id === brandPref(); }); return b ? b.name : 'OpenAI'; }
 function effectiveTheme(){
   const p = themePref();
   if(p !== 'auto') return p;
@@ -1690,7 +1806,7 @@ function setTheme(v){
   toast(v === 'light' ? '浅色模式' : v === 'dark' ? '深色模式' : '跟随系统');
 }
 function setBrand(v){
-  db.settings.brand = BRANDS.some(function(x){ return x.id === v; }) ? v : 'neutral';
+  db.settings.brand = BRANDS.some(function(x){ return x.id === v; }) ? v : 'openai';
   save(); applyTheme(); renderSettings();
   toast('主题色：' + brandName());
 }
@@ -2704,13 +2820,68 @@ $('btnBulk').addEventListener('click', function(){
   });
   save();
   $('bulkText').value='';
-  const parts = ['共 '+cards.length+' 张'];
+  const imported = cards.length - dupSkip;
+  const parts = ['成功导入 <b>'+imported+'</b> 张卡片'];
   if(dupSkip) parts.push('跳过重复 '+dupSkip+' 张');
   if(created.length) parts.push('自动新建文件夹：'+created.map(escHtml).join('、'));
-  parts.push('当前共 '+db.cards.length+' 张');
-  $('bulkReport').textContent = '导入成功：' + parts.join(' · ');
-  toast('导入成功：' + (cards.length - dupSkip) + ' 张' + (dupSkip ? '（跳过重复 ' + dupSkip + '）' : ''));
+  parts.push('当前共 <b>'+db.cards.length+'</b> 张');
+  $('bulkReport').textContent = '导入成功：' + parts.join(' · ').replace(/<[^>]+>/g,'');
+  openModal('<div class="impDlg">'+
+    '<div class="impIcon">✓</div>'+
+    '<div class="impTitle">导入成功</div>'+
+    '<div class="impSub">'+parts.join(' · ')+'</div>'+
+    (imported ? '<div class="impHint">新卡片已进入复习队列，首次复习安排在明天。'+(dupSkip?'重复卡已按原文跳过，不会重复计入。':'')+'</div>' : '<div class="impHint">这批内容与词库里已有的卡片重复，没有新卡入库。</div>')+
+    '<div class="row" style="justify-content:center;margin-top:16px">'+
+      '<button class="btn primary" data-imp-close>好的</button>'+
+      '<button class="btn" data-imp-review>现在去复习</button>'+
+    '</div></div>');
   renderAdd(); renderTabBadges();
+});
+/* 导入成功弹窗的两个动作 */
+document.addEventListener('click', function(e){
+  if(e.target.closest('[data-imp-close]')) closeModal();
+  const rv = e.target.closest('[data-imp-review]');
+  if(rv){ closeModal(); clearSession(); show('review'); }
+});
+
+/* v8.2：导入成功弹窗（复用查看页的遮罩层） */
+function openModal(html){
+  const ov = $('ovOverlay');
+  if(!ov) return;
+  /* 临时藏起查看/编辑三件套（含父容器 ovCard），只留导入弹窗 */
+  ['ovCard','ovEditor','ovHintBar','ovTop'].forEach(function(id){ const el = $(id); if(el) el.dataset.hiddenByModal = '1'; el.style.display = 'none'; });
+  let box = $('impModal');
+  if(!box){
+    box = document.createElement('div');
+    box.id = 'impModal';
+    ov.appendChild(box);
+  }
+  box.innerHTML = html;
+  box.style.display = '';
+  ov.classList.add('on');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(){
+  const box = $('impModal');
+  if(box && box.style.display !== 'none'){
+    box.style.display = 'none';
+    const ov = $('ovOverlay');
+    ov.classList.remove('on','editing');
+    document.body.style.overflow = '';
+    ['ovCard','ovEditor','ovHintBar','ovTop'].forEach(function(id){
+      const el = $(id);
+      if(el && el.dataset.hiddenByModal){ delete el.dataset.hiddenByModal; el.style.display = ''; }
+    });
+    return;
+  }
+  /* 查看页的原生关闭逻辑 */
+  if(typeof editorId !== 'undefined' && editorId !== null){ closeEditor(); return; }
+  $('ovOverlay').classList.remove('on');
+  document.body.style.overflow = '';
+}
+/* Esc / 点遮罩空白也能关掉导入弹窗 */
+$('ovOverlay').addEventListener('click', function(e){
+  if(e.target === this && $('impModal') && $('impModal').style.display !== 'none') closeModal();
 });
 
 /* ================= 数据 ================= */
