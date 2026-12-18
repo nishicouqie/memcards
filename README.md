@@ -8,7 +8,7 @@
 
 **→ [https://nishicouqie.github.io/memcards/](https://nishicouqie.github.io/memcards/)**
 
-（根路径与 [v82.html](https://nishicouqie.github.io/memcards/v82.html) 是同一份内容，`index.html` 已同步为最新版。）
+（根路径与 [v83.html](https://nishicouqie.github.io/memcards/v83.html) 是同一份内容，`index.html` 已同步为最新版。）
 
 推荐收藏此链接。也可以把 HTML 文件下载到本地，双击直接打开使用（完全离线）。
 
@@ -146,8 +146,8 @@
 
 | 版本 | 链接 | 说明 |
 |---|---|---|
-| **v8.2（当前）** | [v82.html](https://nishicouqie.github.io/memcards/v82.html) · [根路径](https://nishicouqie.github.io/memcards/) | **导入成功弹窗**（张数/跳过重复/一键去复习）；删除「黑白灰」主题（与 OpenAI 重复，老数据自动迁移）；新增**海报主题**（灰蓝纸底 + 细网格/斜线/扫描线 + 黑色直角机械排版，亮/暗两态） |
-| v8.1 | [v8.html](https://nishicouqie.github.io/memcards/v8.html) | 宽屏铺满（外壳 96vw/1720、复习页三栏、数据与设置双栏）；查看弹层放大 1100px；手机端 min-width 修复 |
+| **v8.3（当前）** | [v83.html](https://nishicouqie.github.io/memcards/v83.html) · [根路径](https://nishicouqie.github.io/memcards/) | 答案卡按内容长高（长答案不再挤在小框里）＋卡上「全屏」按钮；查看器放大到整屏；评分三键强制等高（修掉慢慢错位）；**海报主题整体重做**（纸面网点/斜线/四角定位块/竖排标注/墨线直角/色差标题，暗色为反相夜版） |
+| v8.2 | [v82.html](https://nishicouqie.github.io/memcards/v82.html) | 导入成功弹窗；删除「黑白灰」并入 OpenAI；新增海报主题（初版） |
 | v8 | [v8.html](https://nishicouqie.github.io/memcards/v8.html) | **7 套品牌主题 × 亮/暗**；界面全重做（紧凑顶栏 + 胶囊/底部导航、复习页重排、卡片高自适应、热力图自适应、设置页主题九宫格）；深色纯中性底 |
 | v7 | [v7.html](https://nishicouqie.github.io/memcards/v7.html) | 夜间主题三选一；**当日反复练**（错词当天随机回炉）；**撤销上一张**；复习会话落盘；进度双口径；后续七天预览；错题加练（只练今天 / 明天再考）；**回收站**；备份提醒；PWA 离线；模糊间隔修正、导入去重、hist 上限 |
 | v6 | [v6.html](https://nishicouqie.github.io/memcards/v6.html) | 学术科技风全重设计（点阵字标/硬边框/纯白纯色底、无晕染）；蓝色复习热力图+数字开关；错题统计页；全键盘复习与键位重映射；导入优先的添加页；**导出工作台**（多选/按天批量错题 → MD / Word / PDF 同源高密度「卡片清单」） |

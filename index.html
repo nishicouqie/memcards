@@ -176,50 +176,137 @@ html[data-theme="dark"][data-brand="openai"]{
   --brand-soft:#242424; --brand-line:#3A3A3A;
 }
 
-/* ---------- 4b. 海报（EVOLUTION WITHOUT BIOLOGY）：灰蓝纸 + 黑色机械字 + 网格/扫描线 ---------- */
+/* ---------- 4b. 海报主题：纸面印刷（复刻参考图） ---------- */
 html[data-brand="poster"]{
-  --bg:#c3d0d4;            /* 淡灰蓝纸 */
-  --surface:#c9d6da;       /* 卡面比纸亮一档 */
-  --surface-2:#bfd0d5;
-  --surface-3:#b4c6cc;
-  --surface-4:#a8bcc3;
-  --line:#2a3336;          /* 结构线都是黑 */
-  --line-2:#3c4649;
-  --fg:#111417;            /* 近黑 */
-  --fg-2:#2c373b;
-  --fg-3:#51626a;
-  --fg-inv:#c3d0d4;
-  --brand:#0e1113;         /* 强调 = 墨黑 */
-  --brand-ink:#d7e2e5;
-  --brand-soft:rgba(14,17,19,.08);
-  --brand-line:rgba(14,17,19,.55);
-  --danger:#8a2f22;
+  --paper:#cfd8db;
+  --bg:#cfd8db;
+  --surface:#d8e1e4;          /* 卡面：比纸略亮、完全不透明（避免上一版发灰发闷） */
+  --surface-2:#c9d3d7;
+  --surface-3:#c1ccd1;
+  --surface-4:#b4c1c7;
+  --line:#0b0d0e;
+  --line-2:#161b1d;
+  --fg:#0b0d0e;
+  --fg-2:#22292c;
+  --fg-3:#4d5b62;
+  --fg-inv:#cfd8db;
+  --brand:#0b0d0e;
+  --brand-ink:#dbe4e7;
+  --brand-soft:rgba(11,13,14,.06);
+  --brand-line:rgba(11,13,14,.42);
+  --danger:#96291c;
+  --warn:#7a5200;
+  --ok:#1f5d3a;
   --r-card:0; --r-btn:0; --r-input:0;
-  --track:.1em;
-  --font-display:"Segoe UI", Inter, "PingFang SC", "Microsoft YaHei", sans-serif;
-  --font:"Segoe UI", Inter, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --track:.12em;
+  --font-display:"Arial Black","Archivo Black","Helvetica Neue",Impact,"PingFang SC","Microsoft YaHei",sans-serif;
+  --font:"Segoe UI",Inter,"PingFang SC","Microsoft YaHei",sans-serif;
+  --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;
+  --shadow-1:none; --shadow-2:none;
 }
+/* 暗色 = 反相夜版：墨底白纸字，仍然是纯中性黑灰 */
 html[data-theme="dark"][data-brand="poster"]{
-  /* 海报的「暗色」= 更深的同一张纸（复印风），仍是灰蓝家族 */
-  --bg:#74848a; --surface:#7d8e94; --surface-2:#76878d; --surface-3:#6b7d83; --surface-4:#617379;
-  --line:#232c30; --line-2:#333d42;
-  --fg:#0c0f11; --fg-2:#1e2a30; --fg-3:#33424a;
-  --brand:#0a0d0f; --brand-ink:#c6d4d9;
-  --brand-soft:rgba(10,13,15,.14); --brand-line:rgba(10,13,15,.65);
+  --bg:#0f1112;
+  --surface:#151819;
+  --surface-2:#111415;
+  --surface-3:#1b1f21;
+  --surface-4:#232829;
+  --line:#e2e9eb;
+  --line-2:#c9d2d5;
+  --fg:#e6edef;
+  --fg-2:#aeb9bd;
+  --fg-3:#7c888d;
+  --brand:#e6edef;
+  --brand-ink:#0f1112;
+  --brand-soft:rgba(230,237,239,.08);
+  --brand-line:rgba(230,237,239,.4);
+  --danger:#f0796a;
+  --warn:#e6c15a;
+  --ok:#7fd3a4;
 }
-/* 纸面质感：细网格 + 扫描线 + 斜向细线（贴在 html 背景上，不随滚动） */
+
+/* 纸面：网点 + 竖向扫描线 + 两道斜向细线（固定，不随滚动） */
 html[data-brand="poster"] body{
-  background:
-    repeating-linear-gradient(0deg, rgba(17,20,23,.055) 0 1px, transparent 1px 3px),
-    repeating-linear-gradient(90deg, rgba(17,20,23,.045) 0 1px, transparent 1px 3px),
-    linear-gradient(115deg, transparent 0 38%, rgba(17,20,23,.16) 38.5% 39%, transparent 39.5% 62%, rgba(17,20,23,.12) 62.5% 63%, transparent 63.5% 100%),
-    linear-gradient(115deg, transparent 0 30%, rgba(17,20,23,.07) 30.3% 30.6%, transparent 30.9% 78%, rgba(17,20,23,.07) 78.3% 78.6%, transparent 78.9% 100%),
-    var(--bg);
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(circle at center, rgba(11,13,14,.16) .6px, transparent .7px),
+    repeating-linear-gradient(90deg, rgba(11,13,14,.05) 0 1px, transparent 1px 3px),
+    linear-gradient(101deg, transparent calc(34% - .6px), rgba(11,13,14,.30) calc(34% - .6px) calc(34% + .6px), transparent calc(34% + .6px)),
+    linear-gradient(101deg, transparent calc(38% - .6px), rgba(11,13,14,.20) calc(38% - .6px) calc(38% + .6px), transparent calc(38% + .6px)),
+    linear-gradient(118deg, transparent calc(62% - .6px), rgba(11,13,14,.22) calc(62% - .6px) calc(62% + .6px), transparent calc(62% + .6px));
+  background-size:3px 3px, auto, 100% 100%, 100% 100%, 100% 100%;
+  background-attachment:fixed;
 }
-/* 海报专属排版：标题机械大写、卡片黑细框直角、标签等宽 */
-html[data-brand="poster"] .brandText b,
-html[data-brand="poster"] .done .big,
-html[data-brand="poster"] .exTitle .t{font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+html[data-theme="dark"][data-brand="poster"] body{
+  background-image:
+    radial-gradient(circle at center, rgba(230,237,239,.14) .6px, transparent .7px),
+    repeating-linear-gradient(90deg, rgba(230,237,239,.05) 0 1px, transparent 1px 3px),
+    linear-gradient(101deg, transparent calc(34% - .6px), rgba(230,237,239,.28) calc(34% - .6px) calc(34% + .6px), transparent calc(34% + .6px)),
+    linear-gradient(101deg, transparent calc(38% - .6px), rgba(230,237,239,.16) calc(38% - .6px) calc(38% + .6px), transparent calc(38% + .6px)),
+    linear-gradient(118deg, transparent calc(62% - .6px), rgba(230,237,239,.2) calc(62% - .6px) calc(62% + .6px), transparent calc(62% + .6px));
+}
+/* 四角定位方块 + 两侧竖排等宽小字 */
+html[data-brand="poster"] body::before{
+  content:'';position:fixed;top:16px;left:16px;width:13px;height:13px;background:var(--fg);
+  box-shadow:
+    calc(100vw - 45px) 0 0 0 var(--fg),
+    0 calc(100vh - 45px) 0 0 var(--fg),
+    calc(100vw - 45px) calc(100vh - 45px) 0 0 var(--fg);
+  pointer-events:none;z-index:1;
+}
+html[data-brand="poster"] body::after{
+  content:'DESIGNED FOR MEMORY · EPOCH 0001 · REV. 02 / GEN. 04';
+  position:fixed;left:5px;bottom:120px;z-index:1;pointer-events:none;
+  writing-mode:vertical-rl;transform:rotate(180deg);
+  font-family:var(--font-mono);font-size:8px;letter-spacing:.24em;
+  color:var(--fg-3);text-transform:uppercase;
+}
+
+/* 标题：粗宽几何字 + 轻微色差重影（参考图 WE ARE THE BEGINNING 的处理） */
+html[data-brand="poster"] .brandText b{
+  font-family:var(--font-display);font-weight:900;text-transform:uppercase;
+  letter-spacing:.02em;font-size:16px;line-height:1.1;
+  text-shadow:.8px 0 rgba(0,190,255,.55), -.8px 0 rgba(255,0,140,.45);
+}
+html[data-brand="poster"] .brandText span{font-family:var(--font-mono);letter-spacing:.2em;font-size:9px}
+html[data-brand="poster"] .brandMark{
+  border-radius:0;background:var(--fg);color:var(--bg);
+  font-family:var(--font-display);font-weight:900;
+}
+html[data-brand="poster"] .sec,
+html[data-brand="poster"] .panelTitle,
+html[data-brand="poster"] .pHead,
+html[data-brand="poster"] .sideHead{
+  font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.16em;
+  font-size:10.5px;font-weight:700;
+}
+html[data-brand="poster"] .sec .idx{
+  font-family:var(--font-mono);border-radius:0;border:1px solid var(--fg);
+  color:var(--fg);background:transparent;padding:0 5px;
+}
+html[data-brand="poster"] .sec .note{letter-spacing:.14em;font-size:9px;text-transform:uppercase}
+
+/* 海报细节补齐：页头粗线、标签方点、读数为墨色、分区标题下压线 */
+html[data-brand="poster"] .appbar{border-bottom:1.4px solid var(--fg);padding-bottom:9px}
+html[data-brand="poster"] .brandText b{font-size:20px}
+html[data-brand="poster"] .tag::before,
+html[data-brand="poster"] .chip::before{content:'▪ ';font-size:8px;vertical-align:1px}
+html[data-brand="poster"] .railNums .g b,
+html[data-brand="poster"] .railNums .z b,
+html[data-brand="poster"] .railNums .f b{color:var(--fg)}
+html[data-brand="poster"] .railNums b{font-family:var(--font-display);font-weight:900}
+html[data-brand="poster"] .railTitle,
+html[data-brand="poster"] .fxRow span,
+html[data-brand="poster"] .keyList{text-transform:uppercase;letter-spacing:.1em}
+html[data-brand="poster"] .sec{
+  border-bottom:1.4px solid var(--fg);padding-bottom:6px;margin-bottom:12px;
+}
+html[data-brand="poster"] .sec .note{border:none}
+html[data-brand="poster"] .face .bar-top .tag,
+html[data-brand="poster"] .face .bar-bot{background:transparent}
+html[data-brand="poster"] .q-mark{font-size:120px}
+
+
 html[data-brand="poster"] .panel,
 html[data-brand="poster"] .setBox,
 html[data-brand="poster"] .exPanel,
@@ -229,51 +316,122 @@ html[data-brand="poster"] .rulebox,
 html[data-brand="poster"] .face,
 html[data-brand="poster"] .ovFace,
 html[data-brand="poster"] .tile,
-html[data-brand="poster"] .vcard{
-  border:1.5px solid #101416; border-radius:0; box-shadow:none;
-  background:rgba(215,226,229,.55);   /* 卡面比纸略亮，像贴上去的纸片 */
+html[data-brand="poster"] .vcard,
+html[data-brand="poster"] .exList,
+html[data-brand="poster"] .help{
+  background:var(--surface);
+  border:1.4px solid var(--fg);
+  border-radius:0;box-shadow:none;
 }
-html[data-theme="dark"][data-brand="poster"] .panel,
-html[data-theme="dark"][data-brand="poster"] .setBox,
-html[data-theme="dark"][data-brand="poster"] .exPanel,
-html[data-theme="dark"][data-brand="poster"] .hmBox,
-html[data-theme="dark"][data-brand="poster"] .railCard,
-html[data-theme="dark"][data-brand="poster"] .rulebox,
-html[data-theme="dark"][data-brand="poster"] .face,
-html[data-theme="dark"][data-brand="poster"] .ovFace,
-html[data-theme="dark"][data-brand="poster"] .tile,
-html[data-theme="dark"][data-brand="poster"] .vcard{
-  background:rgba(198,212,217,.28);
+/* 导航：直角标签条，选中页 = 实心墨块 */
+html[data-brand="poster"] .tabbar{border:1.4px solid var(--fg);border-radius:0;background:var(--surface)}
+html[data-brand="poster"] .tab{
+  border-radius:0;text-transform:uppercase;letter-spacing:.12em;
+  font-family:var(--font-mono);font-size:10.5px;font-weight:700;
 }
-html[data-brand="poster"] .tabbar{border:1.5px solid #101416;border-radius:0}
-html[data-brand="poster"] .tab.active{background:#101416;color:#c3d0d4}
-html[data-brand="poster"] .btn.primary{background:#101416;color:#c3d0d4;border-color:#101416;border-radius:0}
-html[data-brand="poster"] .btn{border-radius:0;border-color:#101416;text-transform:uppercase;letter-spacing:.12em;font-size:11px}
-html[data-brand="poster"] .tab{border-radius:0;text-transform:uppercase;letter-spacing:.1em;font-size:11.5px}
-html[data-brand="poster"] .sec .idx{border-radius:0;border-color:#101416;color:#101416;background:transparent;font-weight:800}
-html[data-brand="poster"] .chip.acc,
-html[data-brand="poster"] .tag.b{border-radius:0;border-color:#101416;background:transparent;color:#101416;font-weight:800}
+html[data-brand="poster"] .tab.active{background:var(--fg);color:var(--bg)}
+html[data-brand="poster"] .tab .badge{border-radius:0;background:transparent;border:1px solid currentColor;color:inherit}
+html[data-brand="poster"] .statPill{
+  border-radius:0;background:transparent;border:1px solid var(--fg);
+  font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.1em;font-size:10px;
+}
+html[data-brand="poster"] .iconBtn{border-radius:0;background:transparent;border:1px solid var(--fg);color:var(--fg)}
+
+/* 按钮：墨块 / 描边两种，全大写等宽 */
+html[data-brand="poster"] .btn{
+  border-radius:0;border:1.4px solid var(--fg);background:transparent;color:var(--fg);
+  font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.12em;font-size:10.5px;font-weight:700;
+}
+html[data-brand="poster"] .btn:hover{background:var(--fg);color:var(--bg)}
+html[data-brand="poster"] .btn.primary{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+html[data-brand="poster"] .btn.primary:hover{background:transparent;color:var(--fg)}
+html[data-brand="poster"] .btn.ghost{border-color:transparent}
+html[data-brand="poster"] .btn.ghost:hover{background:var(--fg);color:var(--bg)}
+
+/* 评分三键：等高直角、按键色区分但仍是纸墨 */
+html[data-brand="poster"] .ans{
+  border-radius:0;border:1.4px solid var(--fg);background:var(--surface);
+}
+html[data-brand="poster"] .ans .key{
+  border-radius:0;border:1px solid var(--fg);background:transparent;color:var(--fg);
+  font-family:var(--font-mono);font-weight:700;
+}
+html[data-brand="poster"] .ans:hover:not([disabled]){background:var(--fg);color:var(--bg)}
+html[data-brand="poster"] .ans:hover:not([disabled]) .key{border-color:var(--bg);color:var(--bg)}
+html[data-brand="poster"] .ans:hover:not([disabled]) .s{color:var(--bg);opacity:.75}
+html[data-brand="poster"] .ans .s{letter-spacing:.02em}
+
+/* 标签 / 胶囊 */
+html[data-brand="poster"] .tag,
 html[data-brand="poster"] .chip,
-html[data-brand="poster"] .statPill{border-radius:0;background:transparent;border-color:rgba(16,20,22,.5)}
-html[data-brand="poster"] .hmCell{border-radius:0}
-html[data-brand="poster"] .hmCell.l5{background:#101416}
-html[data-brand="poster"] .progress{border-radius:0;border:1px solid #101416;background:transparent}
-html[data-brand="poster"] .progress i{background:#101416}
-html[data-brand="poster"] .fRow.active{background:rgba(16,20,22,.1);color:#101416;border-color:#101416}
-html[data-brand="poster"] .ans{border-radius:0;border-color:rgba(16,20,22,.55)}
-html[data-brand="poster"] .ans.good:hover:not([disabled]){border-color:#101416;background:rgba(16,20,22,.08)}
-html[data-brand="poster"] .switch{border-radius:0;border-color:#101416;background:transparent}
-html[data-brand="poster"] input:checked + .switch{background:#101416}
-html[data-brand="poster"] input,html[data-brand="poster"] select,html[data-brand="poster"] textarea{border-radius:0;border-color:rgba(16,20,22,.55)}
-html[data-brand="poster"] .toast{border-radius:0;background:#101416;color:#c3d0d4}
-html[data-brand="poster"] ::selection{background:#101416;color:#c3d0d4}
-html[data-brand="poster"] .brandMark{border-radius:0;background:#101416;color:#c3d0d4;font-weight:800}
-/* 扫描线噪点覆盖层 */
-body::after{
-  content:'';position:fixed;inset:0;z-index:5;pointer-events:none;display:none;
-  background:repeating-linear-gradient(0deg, rgba(255,255,255,.02) 0 2px, rgba(0,0,0,.025) 2px 4px);
+html[data-brand="poster"] .cnt,
+html[data-brand="poster"] .chip.acc,
+html[data-brand="poster"] .tag.b{
+  border-radius:0;border:1px solid var(--fg);background:transparent;color:var(--fg);
+  font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.1em;font-size:9.5px;font-weight:700;
 }
-html[data-brand="poster"] body::after{display:block}
+html[data-brand="poster"] .chip.acc{background:var(--fg);color:var(--bg)}
+
+/* 进度条：墨线框 + 实心填充 */
+html[data-brand="poster"] .progress{border-radius:0;border:1px solid var(--fg);background:transparent;height:8px}
+html[data-brand="poster"] .progress i{background:var(--fg)}
+
+/* 侧栏 / 表格 / 热力图 */
+html[data-brand="poster"] .fRow{border-radius:0}
+html[data-brand="poster"] .fRow.active{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+html[data-brand="poster"] .fRow.active .fNums{color:var(--bg)}
+html[data-brand="poster"] table.hair{border-radius:0;border:1.4px solid var(--fg);background:transparent}
+html[data-brand="poster"] table.hair th{background:transparent;border-bottom:1.4px solid var(--fg);
+  font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.12em;font-size:9.5px;color:var(--fg)}
+html[data-brand="poster"] table.hair td{border-bottom:1px solid var(--brand-line)}
+html[data-brand="poster"] .hmCell{border-radius:0;border:1px solid var(--brand-line)}
+html[data-brand="poster"] .hmCell.l1{background:rgba(11,13,14,.14)}
+html[data-brand="poster"] .hmCell.l2{background:rgba(11,13,14,.32)}
+html[data-brand="poster"] .hmCell.l3{background:rgba(11,13,14,.52)}
+html[data-brand="poster"] .hmCell.l4{background:rgba(11,13,14,.72)}
+html[data-brand="poster"] .hmCell.l5{background:var(--fg)}
+html[data-theme="dark"][data-brand="poster"] .hmCell.l1{background:rgba(230,237,239,.16)}
+html[data-theme="dark"][data-brand="poster"] .hmCell.l2{background:rgba(230,237,239,.34)}
+html[data-theme="dark"][data-brand="poster"] .hmCell.l3{background:rgba(230,237,239,.54)}
+html[data-theme="dark"][data-brand="poster"] .hmCell.l4{background:rgba(230,237,239,.74)}
+html[data-theme="dark"][data-brand="poster"] .hmCell.l5{background:var(--fg)}
+
+/* 输入 / 开关 / 分段 */
+html[data-brand="poster"] input,
+html[data-brand="poster"] select,
+html[data-brand="poster"] textarea{
+  border-radius:0;border:1.4px solid var(--fg);background:transparent;color:var(--fg);
+}
+html[data-brand="poster"] input:focus,
+html[data-brand="poster"] select:focus,
+html[data-brand="poster"] textarea:focus{background:var(--surface);box-shadow:none;outline:2px solid var(--fg);outline-offset:-2px}
+html[data-brand="poster"] .switch{border-radius:0;border:1.4px solid var(--fg);background:transparent}
+html[data-brand="poster"] .switch::after{border-radius:0;background:var(--fg)}
+html[data-brand="poster"] input:checked + .switch{background:var(--fg)}
+html[data-brand="poster"] input:checked + .switch::after{background:var(--bg)}
+html[data-brand="poster"] .seg{border-radius:0;background:transparent;border:1.4px solid var(--fg);padding:2px}
+html[data-brand="poster"] .seg button{border-radius:0;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.1em;font-size:10px}
+html[data-brand="poster"] .seg button.on{background:var(--fg);color:var(--bg);box-shadow:none}
+html[data-brand="poster"] .brandChip{border-radius:0;border:1px solid var(--brand-line);background:transparent}
+html[data-brand="poster"] .brandChip i{border-radius:0}
+html[data-brand="poster"] .brandChip.on{border-color:var(--fg);background:var(--fg);color:var(--bg)}
+html[data-brand="poster"] .brandChip.on::after{color:inherit}
+
+/* 弹窗 / 提示 */
+html[data-brand="poster"] .overlay{background:rgba(8,10,11,.78);backdrop-filter:none}
+html[data-brand="poster"] .toast{border-radius:0;background:var(--fg);color:var(--bg);
+  font-family:var(--font-mono);letter-spacing:.08em;text-transform:uppercase;font-size:10.5px}
+html[data-brand="poster"] .impModal{border-radius:0;border:1.4px solid var(--fg);background:var(--surface)}
+html[data-brand="poster"] .impIcon{border-radius:0;background:var(--fg);color:var(--bg)}
+html[data-brand="poster"] ::selection{background:var(--fg);color:var(--bg)}
+html[data-brand="poster"] .face .bar-top,
+html[data-brand="poster"] .face .bar-bot{border-color:var(--brand-line);font-family:var(--font-mono);letter-spacing:.1em;text-transform:uppercase;font-size:9.5px}
+html[data-brand="poster"] .frontText{font-family:var(--font-display);font-weight:900;letter-spacing:.01em}
+html[data-brand="poster"] .q-mark{opacity:.05;font-family:var(--font-display)}
+html[data-brand="poster"] .revFeed{border-top:1px dashed var(--brand-line)}
+html[data-brand="poster"] .feedChip{border-radius:0;border:1px solid var(--brand-line);background:transparent;font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.06em}
+html[data-brand="poster"] .keyList b{border-radius:0;border:1px solid var(--fg);background:transparent;color:var(--fg)}
+html[data-brand="poster"] .cardExpand{border-radius:0;border:1.4px solid var(--fg);background:var(--surface);color:var(--fg)}
 
 /* Stripe：冷白底 + 深海军蓝字 + 紫强调 */
 html[data-brand="stripe"]{
@@ -550,19 +708,14 @@ html[data-theme="dark"] .switch{background:var(--surface-2)}
 .revLayout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:20px;align-items:start}
 .revSide,.revMain,.revRail{min-width:0}
 @media(min-width:1240px){
-  .revLayout{
-    grid-template-columns:250px minmax(0,1fr) 300px;
-    grid-template-rows:minmax(0,1fr);
-    height:max(560px, calc(100vh - 236px));
-    align-items:stretch;
-  }
-  .revSide,.revRail{align-self:stretch;max-height:100%;overflow:auto;scrollbar-width:none}
+  /* 卡片按内容长高、整页滚动（不再把卡片压进固定列高，长答案不用在小框里内滚） */
+  .revLayout{grid-template-columns:250px minmax(0,1fr) 300px;min-height:calc(100vh - 236px);align-items:start}
+  .revSide,.revRail{position:sticky;top:118px;max-height:calc(100vh - 140px);overflow:auto;scrollbar-width:none}
   .revSide::-webkit-scrollbar,.revRail::-webkit-scrollbar{display:none}
-  .revMain{display:flex;flex-direction:column;min-height:0;overflow:hidden}
-  .cardStage{display:flex;min-height:0;flex:1}
-  .card3d{display:flex;min-height:0;flex:1}
-  .flip{flex:1;min-height:0}
-  .revFeed{margin-top:auto;flex:none}
+  .revMain{display:flex;flex-direction:column}
+  .cardStage{display:flex}
+  .card3d{display:flex;flex:1}
+  .revOps,.revFeed{flex:none}
 }
 .revFeed{
   display:flex;align-items:center;gap:6px;flex-wrap:wrap;
@@ -679,10 +832,22 @@ html[data-theme="dark"] .switch{background:var(--surface-2)}
 .revMeta b{color:var(--fg-2);font-weight:700}
 .revMeta .r{color:var(--brand)}
 
+.cardStage{position:relative}
+.cardExpand{
+  position:absolute;top:10px;right:10px;z-index:6;
+  width:32px;height:32px;border-radius:8px;
+  display:grid;place-items:center;
+  background:var(--surface);border:1px solid var(--line);color:var(--fg-2);
+  font-size:15px;line-height:1;opacity:0;transition:opacity .15s,background .15s;
+}
+.cardStage:hover .cardExpand,.cardExpand:focus-visible{opacity:1}
+.cardExpand:hover{background:var(--surface-3);color:var(--fg)}
+@media(hover:none){ .cardExpand{opacity:.85} }
+
 /* 3D 卡片 */
 .card3d{perspective:1600px}
 .flip{
-  position:relative;min-height:200px;transform-style:preserve-3d;
+  position:relative;width:100%;min-height:200px;transform-style:preserve-3d;
   transition:transform .5s var(--ease),height .22s var(--ease);cursor:pointer;
 }
 .flip.flipped{transform:rotateY(180deg)}
@@ -713,9 +878,9 @@ html[data-theme="dark"] .switch{background:var(--surface-2)}
 
 /* 评分按钮 */
 .revOps{margin-top:14px}
-.answers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.answers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:stretch}
 .ans{
-  display:flex;align-items:center;gap:10px;
+  display:flex;align-items:center;gap:10px;height:100%;
   padding:12px 14px;border-radius:var(--r-btn);
   background:var(--surface);border:1px solid var(--line);
   color:var(--fg);text-align:left;transition:var(--dur) var(--ease);
@@ -1115,8 +1280,8 @@ html[data-theme="dark"] .seg button.on{background:var(--surface-4);color:var(--f
   display:grid;place-items:center;
 }
 .ovClose:hover{background:rgba(255,255,255,.24)}
-.ovCard{width:100%;max-width:1100px;perspective:1600px}
-.ovFlip{position:relative;min-height:min(70vh,600px);transform-style:preserve-3d;transition:transform .5s var(--ease);cursor:pointer}
+.ovCard{width:96vw;max-width:1500px;perspective:1600px}
+.ovFlip{position:relative;height:calc(100vh - 150px);min-height:420px;transform-style:preserve-3d;transition:transform .5s var(--ease);cursor:pointer}
 .ovFlip.flipped{transform:rotateY(180deg)}
 .ovFace{
   position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
@@ -1128,8 +1293,9 @@ html[data-theme="dark"] .seg button.on{background:var(--surface-4);color:var(--f
   display:flex;justify-content:space-between;gap:10px;padding:11px 16px;
   font-size:11px;color:var(--fg-3);border-bottom:1px solid var(--line);
 }
-.ovBody{padding:30px 38px;overflow:auto;display:flex;flex-direction:column;justify-content:center}
-@media(min-width:1000px){ .ovBody .md{font-size:clamp(16px,1.05vw,21px);line-height:1.95} }
+.ovBody{padding:36px 46px;overflow:auto;display:flex;flex-direction:column;justify-content:center}
+@media(min-width:1000px){ .ovBody .md{font-size:clamp(17px,1.15vw,23px);line-height:2} }
+@media(max-width:700px){ .ovBody{padding:22px 18px} }
 .ovHint{font-size:11px;color:rgba(255,255,255,.7);text-align:center}
 /* 编辑形态 */
 #ovEditor{width:100%;max-width:1100px;background:var(--surface);border-radius:var(--r-card);
@@ -1269,6 +1435,7 @@ html[data-brand="claude"] .frontText{font-family:var(--font-display)}
         </div>
 
         <div class="cardStage">
+          <button class="cardExpand" id="btnCardExpand" title="全屏看这张卡（Esc 退出）" aria-label="全屏看这张卡">⤢</button>
           <div class="card3d">
             <div class="flip" id="flip">
               <div class="face front" id="faceFront">
@@ -1611,7 +1778,7 @@ html[data-brand="claude"] .frontText{font-family:var(--font-display)}
   </main>
 
   <div class="foot">
-    <span>MEMCARDS V8</span>
+    <span>MEMCARDS V8.3</span>
     <span>DATA LOCAL · NO SERVER · EXPORT REGULARLY</span>
   </div>
 </div>
@@ -2216,6 +2383,9 @@ function openViewer(id){
   $('ovEditor').style.display = 'none';
   $('ovHintBar').style.display = '';
   $('ovFlip').style.pointerEvents = '';
+  /* 若之前被导入弹窗藏过，这里恢复回来 */
+  if($('ovCard')) $('ovCard').style.display = '';
+  if($('ovTop')) $('ovTop').style.display = '';
   $('ovOverlay').classList.add('on');
   document.body.style.overflow = 'hidden';
 }
@@ -2494,6 +2664,7 @@ function showCard(){
     (resit[c.id] ? ' · 回炉×'+(resitN[c.id]||1) : '');
   $('cfText').innerHTML = mdRender(c.front) || '<span class="hint">（正面为空）</span>';
   $('cbText').innerHTML = mdRender(c.back);
+  if($('btnCardExpand')) $('btnCardExpand').dataset.id = c.id;
   updateSessionRead();
   $('faceFront').querySelector('.body').scrollTop = 0;
   $('faceBack').querySelector('.body').scrollTop = 0;
@@ -2512,8 +2683,6 @@ function doFlip(){
 function fitCard(){
   const flipEl = $('flip');
   if(!flipEl) return;
-  /* 宽屏由 flex 撑满整列，不再用 JS 固定高度 */
-  if(window.innerWidth >= 1240){ flipEl.style.height = ''; return; }
   const measure = function(face){
     if(!face) return 0;
     const b = face.querySelector('.body');
@@ -2526,10 +2695,13 @@ function fitCard(){
     const innerH = inner ? inner.offsetHeight : 0;
     return (t ? t.offsetHeight : 0) + pad + innerH + (o ? o.offsetHeight : 0) + 2;
   };
-  const floor = window.innerWidth >= 1240 ? Math.round(Math.min(window.innerHeight * 0.46, 430)) : 190;
-  const need = Math.max(measure($('faceFront')), measure($('faceBack')), floor);
-  const maxH = Math.max(320, Math.round(window.innerHeight * 0.7));
-  flipEl.style.height = Math.min(need, maxH) + 'px';
+  /* 按「当前这一面」的高度长高：正面短就矮，翻到长答案再变高（不跳得离谱，也不会一开始就顶满屏） */
+  const activeFace = flipped ? $('faceBack') : $('faceFront');
+  const need = Math.max(measure(activeFace), 200);
+  const maxH = Math.max(360, Math.round(window.innerHeight * 0.82));
+  const h = Math.min(need, maxH);
+  flipEl.style.height = h + 'px';
+  if($('btnCardExpand')) $('btnCardExpand').style.display = need > maxH + 4 ? '' : 'none';
 }
 let rezT = null;
 window.addEventListener('resize', function(){
@@ -2554,6 +2726,11 @@ function doSkip(){
 }
 $('btnSkip').addEventListener('click', doSkip);
 $('btnUndo').addEventListener('click', undoLast);
+/* 卡上「全屏」：直接打开查看器，长答案不用在小框里滚 */
+$('btnCardExpand').addEventListener('click', function(){
+  const id = this.dataset.id;
+  if(id) openViewer(id);
+});
 $('btnEnd').addEventListener('click', endSession);
 
 /* ---- 撤销上一张（v7）：评分前拍快照，Backspace 或按钮整步回退 ---- */
