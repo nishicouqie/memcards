@@ -2693,7 +2693,7 @@ function fitCard(){
     const pad = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
     const inner = b.querySelector('.frontText') || b.querySelector('.md');
     const innerH = inner ? inner.offsetHeight : 0;
-    return (t ? t.offsetHeight : 0) + pad + innerH + (o ? o.offsetHeight : 0) + 2;
+    return (t ? t.offsetHeight : 0) + pad + innerH + (o ? o.offsetHeight : 0) + 10;
   };
   /* 按「当前这一面」的高度长高：正面短就矮，翻到长答案再变高（不跳得离谱，也不会一开始就顶满屏） */
   const activeFace = flipped ? $('faceBack') : $('faceFront');
